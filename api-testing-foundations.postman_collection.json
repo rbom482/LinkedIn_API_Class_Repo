@@ -1,0 +1,66 @@
+{
+  "info": {
+    "name": "API Testing Foundations",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Postman collection for API Testing Foundations sample FastAPI app"
+  },
+  "item": [
+    {
+      "name": "Root",
+      "request": {"method": "GET", "url": {"raw": "{{base_url}}/", "host": ["{{base_url}}"], "path": [""]}},
+      "event": []
+    },
+    {
+      "name": "Health Check",
+      "request": {"method": "GET", "url": {"raw": "{{base_url}}/health", "host": ["{{base_url}}"], "path": ["health"]}}
+    },
+    {
+      "name": "Get Products",
+      "request": {"method": "GET", "url": {"raw": "{{base_url}}/products", "host": ["{{base_url}}"], "path": ["products"], "query": []}},
+      "event": []
+    },
+    {
+      "name": "Filtered Products",
+      "request": {"method": "GET", "url": {"raw": "{{base_url}}/products?category=Electronics&min_price=20&max_price=1500", "host": ["{{base_url}}"], "path": ["products"], "query": [
+        {"key": "category", "value": "Electronics"},
+        {"key": "min_price", "value": "20"},
+        {"key": "max_price", "value": "1500"}
+      ]}}
+    },
+    {
+      "name": "Create Product",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Notebook\",\n  \"description\": \"200-page spiral notebook\",\n  \"price\": 4.99,\n  \"category\": \"Stationery\"\n}"
+        },
+        "url": {"raw": "{{base_url}}/products", "host": ["{{base_url}}"], "path": ["products"]}
+      }
+    },
+    {
+      "name": "Get Product By ID",
+      "request": {"method": "GET", "url": {"raw": "{{base_url}}/products/1", "host": ["{{base_url}}"], "path": ["products", "1"]}}
+    },
+    {
+      "name": "Update Product",
+      "request": {
+        "method": "PUT",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Notebook Updated\",\n  \"description\": \"200-page spiral notebook (updated)\",\n  \"price\": 5.49,\n  \"category\": \"Stationery\"\n}"
+        },
+        "url": {"raw": "{{base_url}}/products/1", "host": ["{{base_url}}"], "path": ["products", "1"]}
+      }
+    },
+    {
+      "name": "Delete Product",
+      "request": {"method": "DELETE", "url": {"raw": "{{base_url}}/products/1", "host": ["{{base_url}}"], "path": ["products", "1"]}}
+    }
+  ],
+  "variable": [
+    {"key": "base_url", "value": "http://127.0.0.1:8000"}
+  ]
+}

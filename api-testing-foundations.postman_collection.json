@@ -58,6 +58,179 @@
     {
       "name": "Delete Product",
       "request": {"method": "DELETE", "url": {"raw": "{{base_url}}/products/1", "host": ["{{base_url}}"], "path": ["products", "1"]}}
+    },
+    {
+      "name": "Negative Tests",
+      "item": [
+        {
+          "name": "Missing Required Field - No Name",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Missing name field\",\n  \"price\": 10.0,\n  \"category\": \"Test\"\n}"
+            },
+            "url": {"raw": "{{base_url}}/products", "host": ["{{base_url}}"], "path": ["products"]}
+          }
+        },
+        {
+          "name": "Wrong Data Type - String Price",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test Product\",\n  \"description\": \"Price is a string\",\n  \"price\": \"expensive\",\n  \"category\": \"Test\"\n}"
+            },
+            "url": {"raw": "{{base_url}}/products", "host": ["{{base_url}}"], "path": ["products"]}
+          }
+        },
+        {
+          "name": "Negative Price",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Free Item\",\n  \"description\": \"Negative price test\",\n  \"price\": -99.99,\n  \"category\": \"Test\"\n}"
+            },
+            "url": {"raw": "{{base_url}}/products", "host": ["{{base_url}}"], "path": ["products"]}
+          }
+        },
+        {
+          "name": "Empty String Fields",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"description\": \"\",\n  \"price\": 0,\n  \"category\": \"\"\n}"
+            },
+            "url": {"raw": "{{base_url}}/products", "host": ["{{base_url}}"], "path": ["products"]}
+          }
+        },
+        {
+          "name": "Malformed JSON",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test\",\n  \"description\": \"Missing closing brace\",\n  \"price\": 10.0,\n  \"category\": \"Test\""
+            },
+            "url": {"raw": "{{base_url}}/products", "host": ["{{base_url}}"], "path": ["products"]}
+          }
+        },
+        {
+          "name": "SQL Injection in Filter",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/products?category=Electronics';DROP TABLE products;--",
+              "host": ["{{base_url}}"],
+              "path": ["products"],
+              "query": [{"key": "category", "value": "Electronics';DROP TABLE products;--"}]
+            }
+          }
+        },
+        {
+          "name": "XSS Attempt in Product Name",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"<script>alert('XSS')</script>\",\n  \"description\": \"XSS test\",\n  \"price\": 10.0,\n  \"category\": \"Test\"\n}"
+            },
+            "url": {"raw": "{{base_url}}/products", "host": ["{{base_url}}"], "path": ["products"]}
+          }
+        },
+        {
+          "name": "Get Non-Existent Product",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{base_url}}/products/99999", "host": ["{{base_url}}"], "path": ["products", "99999"]}
+          }
+        },
+        {
+          "name": "Update Non-Existent Product",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Ghost Product\",\n  \"description\": \"This ID doesn't exist\",\n  \"price\": 10.0,\n  \"category\": \"Test\"\n}"
+            },
+            "url": {"raw": "{{base_url}}/products/99999", "host": ["{{base_url}}"], "path": ["products", "99999"]}
+          }
+        },
+        {
+          "name": "Delete Non-Existent Product",
+          "request": {
+            "method": "DELETE",
+            "url": {"raw": "{{base_url}}/products/99999", "host": ["{{base_url}}"], "path": ["products", "99999"]}
+          }
+        },
+        {
+          "name": "Invalid ID Format - String",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{base_url}}/products/abc", "host": ["{{base_url}}"], "path": ["products", "abc"]}
+          }
+        },
+        {
+          "name": "Extreme Price Values",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Extreme Price\",\n  \"description\": \"Very large number\",\n  \"price\": 999999999999999999999,\n  \"category\": \"Test\"\n}"
+            },
+            "url": {"raw": "{{base_url}}/products", "host": ["{{base_url}}"], "path": ["products"]}
+          }
+        },
+        {
+          "name": "Min Greater Than Max Price",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/products?min_price=1000&max_price=10",
+              "host": ["{{base_url}}"],
+              "path": ["products"],
+              "query": [
+                {"key": "min_price", "value": "1000"},
+                {"key": "max_price", "value": "10"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Special Characters in Category",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/products?category=%00%01%02",
+              "host": ["{{base_url}}"],
+              "path": ["products"],
+              "query": [{"key": "category", "value": "%00%01%02"}]
+            }
+          }
+        },
+        {
+          "name": "Unicode Emoji in Name",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"🔥💯 Super Product 🚀\",\n  \"description\": \"Emoji test 😊\",\n  \"price\": 10.0,\n  \"category\": \"Test\"\n}"
+            },
+            "url": {"raw": "{{base_url}}/products", "host": ["{{base_url}}"], "path": ["products"]}
+          }
+        }
+      ]
     }
   ],
   "variable": [

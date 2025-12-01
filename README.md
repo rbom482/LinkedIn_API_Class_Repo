@@ -145,6 +145,26 @@ poetry run pytest -q
 
 Import the file `api-testing-foundations.postman_collection.json` into Postman. Set `base_url` variable if needed (defaults to http://127.0.0.1:8000). You can duplicate requests and add tests scripts for assertions (status codes, response times, schema checks).
 
+The collection includes a **"Negative Tests"** folder with examples of:
+- Invalid inputs (missing fields, wrong data types)
+- Edge cases (SQL injection attempts, XSS payloads, extreme values)
+- Non-existent resources (404 scenarios)
+- Boundary conditions (negative prices, empty strings)
+
+## Exploratory & Destructive Testing
+
+See [EXPLORATORY_TESTING.md](EXPLORATORY_TESTING.md) for a comprehensive guide on:
+- How to intentionally break the API
+- Strategies to trigger 500 errors
+- Edge cases and invalid input patterns
+- Testing checklist for systematic exploration
+- Understanding error responses (422, 404, 500)
+
+Run exploratory tests:
+```bash
+poetry run pytest tests/test_exploratory.py -v
+```
+
 ## Instructor
 
 **Dave Westerveld**
